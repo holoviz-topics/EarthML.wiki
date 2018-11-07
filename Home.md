@@ -3,17 +3,12 @@
 ```
 conda env create -f environment.yml
 conda activate earthml
-conda install -c pyviz nbsite sphinx_ioam_theme
-conda install -c fiona  # nbsite affects GDAL! WHY??
-cd doc
-nbsite_nbpagebuild.py pyviz-topics earthml ../examples .
-rm Carbon_Flux.rst  # Not ready for website building
-
-sphinx-build -b html . ./_build/html
-nbsite_fix_links.py _build/html
+conda install -c pyviz/label/dev nbsite sphinx_ioam_theme
+nbsite generate-rst --org pyviz-topics --project-name earthml --offset 1 --skip '.*Carbon_Flux.*' --nblink=bottom
+nbsite build --what=html --output=builtdocs
 
 # To view:
-cd _build/html; python -m http.server
+cd builtdocs; python -m http.server
 
 # Transfer to gh-pages branch
 #e.g
